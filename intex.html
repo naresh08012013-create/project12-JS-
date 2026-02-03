@@ -1,0 +1,62 @@
+<html>
+    <head>
+        <style>
+            body {
+            background-color: lightgray;
+            }
+            .text1 {
+            color: blue;
+            text-decoration: underline;
+            }
+            .text2 {
+            color: red;
+            text-decoration: line-through;
+            }
+            .text3 {
+            color: green;
+            text-decoration: overline;
+            }
+            .text4 {
+            color: orange;
+           text-decoration: overline underline;
+            }
+            .p1 {
+           font-family: 'Arial Black', Gadget, sans-serif;
+            }
+        </style>
+    </head>
+    <body> 
+        <form name="myform"onsubmit="return validateform()">
+            Name: <input type="text" name="fname">
+            <input type="submit" value="Submit">
+            <p id="error_message" style="color:red"></p>
+            <script>
+                function validateform() {
+                    var name = document.myform.fname.value;
+                    if (name == "") {
+                        document.getElementById("error_message").innerHTML = "Name must be filled out";
+                        return false;
+                    }
+                    if (name.length < 3) {
+                        document.getElementById("error_message").innerHTML = "Name must be at least 3 characters long";
+                        return false;
+                    }
+                    alert("Form submitted successfully");
+                    return true;
+                }
+                function valiteForm() {
+                    var x= document.forms["myform"]["fname"].value;
+                    var y= document.forms["myform"]["idi"].value;
+                    if (x=="" || y=="") {
+                        alert("Name and ID must be filled out");
+                        return false;
+                    }
+                    else {
+                        alert("Form submitted successfully");
+                        return true;
+                    }
+                }
+            </script>
+        </form>
+    </body>
+</html>
